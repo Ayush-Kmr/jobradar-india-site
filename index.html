@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JobRadar India</title>
+  <meta name="description" content="Jobs in India, remote roles open worldwide and visa-sponsored jobs abroad, straight from official company career feeds.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header class="topbar material">
+    <a class="brand" href="./" aria-label="JobRadar India home">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span>
+      JobRadar India
+    </a>
+    <nav class="tabs" aria-label="Views">
+      <button type="button" class="tab" data-view="all" aria-pressed="true">All jobs</button>
+      <button type="button" class="tab" data-view="saved" aria-pressed="false">Saved <span class="count" id="saved-count"></span></button>
+      <button type="button" class="tab" data-view="applied" aria-pressed="false">Applied <span class="count" id="applied-count"></span></button>
+      <button type="button" class="tab person-tab" data-view="sanjana" aria-pressed="false" title="Tech jobs posted in the last 21 days where Sanjana Sharma's shortlist chances look high">Sanjana Sharma Jobs <span class="count" id="sanjana-count"></span></button>
+    </nav>
+    <span class="updated" id="updated" aria-live="polite"></span>
+    <button type="button" class="btn small" id="refresh-btn" title="Check every company's job board now for jobs posted since the last snapshot">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg><span id="refresh-label">Refresh</span>
+    </button>
+  </header>
+
+  <main class="page">
+    <section class="filterbar card" aria-label="Search and filters">
+      <form class="search" role="search" id="search-form">
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search jobs" placeholder="Job title, skill or company — e.g. Solutions Engineer">
+        <button class="btn primary big" type="submit">Search</button>
+      </form>
+      <div class="row">
+        <div class="ms" id="country-ms">
+          <button type="button" class="ms-btn" id="country-btn" aria-haspopup="true" aria-expanded="false" aria-controls="country-pop"><span id="country-label">All countries</span></button>
+          <div class="ms-pop" id="country-pop" role="group" aria-labelledby="country-pop-title" hidden>
+            <div class="ms-head"><strong id="country-pop-title">Countries</strong><span id="country-sum" class="muted"></span></div>
+            <input type="search" id="country-find" placeholder="Find a country" aria-label="Find a country" autocomplete="off">
+            <div class="ms-actions">
+              <button type="button" class="link-btn" id="country-all">Select all</button>
+              <button type="button" class="link-btn" id="country-none">Deselect all</button>
+              <button type="button" class="link-btn" id="country-india">India only</button>
+              <button type="button" class="link-btn" id="country-abroad">All except India</button>
+            </div>
+            <div class="ms-list" id="country-list"></div>
+            <button type="button" class="btn primary ms-done" id="country-done">Done</button>
+          </div>
+        </div>
+        <select id="role" aria-label="Role"><option value="">Any role</option></select>
+        <div class="ms" id="city-ms">
+          <button type="button" class="ms-btn" id="city-btn" aria-haspopup="true" aria-expanded="false" aria-controls="city-pop"><span id="city-label">Any city</span></button>
+          <div class="ms-pop" id="city-pop" role="group" aria-labelledby="city-pop-title" hidden>
+            <div class="ms-head"><strong id="city-pop-title">Cities</strong><span class="muted">Tick one or more</span></div>
+            <input type="search" id="city-find" placeholder="Find a city" aria-label="Find a city" autocomplete="off">
+            <div class="ms-actions">
+              <button type="button" class="link-btn" id="city-none">Any city</button>
+              <button type="button" class="link-btn" id="city-popular">Bengaluru + Hyderabad + Pune</button>
+              <button type="button" class="link-btn" id="city-ncr">Delhi NCR</button>
+              <button type="button" class="link-btn" id="city-remote">Remote</button>
+            </div>
+            <div class="ms-list" id="city-list"></div>
+            <button type="button" class="btn primary ms-done" id="city-done">Done</button>
+          </div>
+        </div>
+        <select id="experience" aria-label="Experience required">
+          <option value="">Any experience</option>
+          <option value="fresher">Fresher</option>
+          <option value="0-1">0–1 year</option>
+          <option value="0-2">0–2 years</option>
+          <option value="0-3">0–3 years</option>
+          <option value="0-4">Up to 4 years</option>
+          <option value="1-3">1–3 years</option>
+          <option value="2-5">2–5 years</option>
+          <option value="3-5">3–5 years</option>
+          <option value="5-8">5–8 years</option>
+          <option value="8-10">8–10 years</option>
+          <option value="10+">10+ years</option>
+        </select>
+        <select id="posted" aria-label="Posted within">
+          <option value="">Posted any time</option>
+          <option value="1440">Last 24 hours</option>
+          <option value="4320">Last 3 days</option>
+          <option value="10080">Last 7 days</option>
+          <option value="20160">Last 14 days</option>
+          <option value="43200">Last 30 days</option>
+        </select>
+        <select id="salary" aria-label="Salary">
+          <option value="">Any salary</option>
+          <option value="0-5">Up to ₹5 LPA</option>
+          <option value="5-10">₹5–10 LPA</option>
+          <option value="10-15">₹10–15 LPA</option>
+          <option value="15-20">₹15–20 LPA</option>
+          <option value="20-25">₹20–25 LPA</option>
+          <option value="25-30">₹25–30 LPA</option>
+          <option value="30-35">₹30–35 LPA</option>
+          <option value="35-50">₹35–50 LPA</option>
+          <option value="50-75">₹50–75 LPA</option>
+          <option value="75-100">₹75–100 LPA</option>
+          <option value="100+">₹100 LPA +</option>
+        </select>
+        <button type="button" class="btn" id="more-btn" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <span id="more-label">More filters</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section id="results" aria-label="Job results" tabindex="-1">
+        <div class="results-head">
+          <span id="count" class="count-label" aria-live="polite">Loading jobs…</span>
+          <label class="sort">Sort
+            <select id="sort" aria-label="Sort by">
+              <option value="match" hidden>Best match for her</option>
+              <option value="posted">Recently posted</option>
+              <option value="relevance">Most relevant</option>
+              <option value="salary">Highest salary</option>
+              <option value="company">Company A–Z</option>
+            </select>
+          </label>
+        </div>
+        <div id="person" class="person card" aria-live="polite" hidden></div>
+        <div id="chips" class="chips"></div>
+        <p id="notes" class="notes"></p>
+        <div id="list" class="list"></div>
+        <nav class="pager" id="pager" aria-label="Pagination"></nav>
+        <div id="external" class="external"></div>
+      </section>
+      <aside id="detail" class="detail card" aria-label="Selected job" hidden></aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p><strong>Refresh</strong> checks every company's official job board from your browser right now: jobs posted since the last snapshot appear with a “New” badge and jobs the company has taken down disappear.
+    Full details (experience, salary, skills) for new jobs arrive with the next snapshot, published every 12 hours (06:00 and 18:00 IST).</p>
+    Jobs come straight from companies' official career feeds (Greenhouse, Lever, Ashby, SmartRecruiters, Workable), including Y Combinator startups' own job boards.
+    Posting dates are the companies' own; nothing is estimated. Apply always opens the employer's page.
+    Saved/applied marks are stored only in this browser.
+  </footer>
+
+  <div id="sheet" class="sheet-wrap" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <div class="scrim" data-close></div>
+    <div class="sheet">
+      <div class="sheet-head"><h2 id="sheet-title">More filters</h2><button type="button" class="icon-btn" data-close aria-label="Close filters">✕</button></div>
+      <div class="sheet-body">
+        <fieldset><legend>Work mode</legend>
+          <label class="check"><input type="checkbox" name="wm" value="remote"> Remote</label>
+          <label class="check"><input type="checkbox" name="wm" value="hybrid"> Hybrid</label>
+          <label class="check"><input type="checkbox" name="wm" value="onsite"> On-site</label>
+        </fieldset>
+        <fieldset><legend>Experience</legend>
+          <label class="check"><input type="checkbox" id="inc-unspec-exp"> Also show jobs that don't state experience</label>
+        </fieldset>
+        <fieldset><legend>Salary &amp; date</legend>
+          <label class="check"><input type="checkbox" id="disclosed-only"> Salary disclosed only</label>
+          <label class="check"><input type="checkbox" id="hide-unknown-date"> Hide jobs without a posting date</label>
+        </fieldset>
+        <fieldset><legend>Company</legend>
+          <select id="company" aria-label="Company"><option value="">Any company</option></select>
+          <label class="check"><input type="checkbox" id="direct-only"> Apply directly on the company's site</label>
+          <label class="check"><input type="checkbox" id="verified-only"> Verified open listings only</label>
+        </fieldset>
+        <fieldset><legend>Job type</legend>
+          <select id="etype" aria-label="Employment type"><option value="">Any employment type</option></select>
+          <select id="seniority" aria-label="Seniority"><option value="">Any seniority</option></select>
+        </fieldset>
+      </div>
+      <div class="sheet-foot"><button type="button" class="btn" id="clear-all">Clear all</button><button type="button" class="btn primary grow" data-close id="show-btn">Show jobs</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
